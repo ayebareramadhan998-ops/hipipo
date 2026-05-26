@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HiPipo Foundation - Digital & Financial Inclusion</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* ============ HEADER STYLES ============ */
+        .navbar-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .navbar-custom .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+
+        .navbar-custom .navbar-brand img {
+            height: 50px;
+            width: auto;
+            border-radius: 5px;
+        }
+
+        /* Search Bar Styling */
+        .search-bar {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .search-bar input {
+            border: none;
+            border-radius: 25px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            background: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #667eea;
+            cursor: pointer;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        /* Navigation Links Styling */
+        .navbar-custom .nav-link {
+            color: white !important;
+            margin-left: 1rem;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-custom .nav-link:hover {
+            color: #ffd700 !important;
+        }
+
+        .navbar-custom .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ffd700;
+            transition: width 0.3s ease;
+        }
+
+        .navbar-custom .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Dropdown Styling */
+        .navbar-custom .dropdown-menu {
+            background: #f8f9fa;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+
+        .navbar-custom .dropdown-item {
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-custom .dropdown-item:hover {
+            background: #667eea;
+            color: white;
+            border-radius: 5px;
+        }
+
+        /* ============ HERO SECTION ============ */
+        .hero-section {
+            position: relative;
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ============ INCLUDE EVERYONE SECTION ============ */
+        .include-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .include-section .container {
+            max-width: 900px;
+        }
+
+        .include-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .include-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .include-header .hashtag {
+            font-size: 1.5rem;
+            color: #764ba2;
+            font-weight: 600;
+        }
+
+        .include-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .include-content p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+            font-size: 1.05rem;
+        }
+
+        .include-content p:first-letter {
+            color: #667eea;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        /* ============ RESPONSIVE DESIGN ============ */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .include-content {
+                padding: 20px;
+            }
+
+            .search-bar {
+                max-width: 100%;
+                margin-top: 1rem;
+            }
+        }
+
+        /* Animation for page load */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .navbar-custom {
+            animation: fadeInDown 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .include-content {
+            animation: fadeInUp 0.8s ease;
+        }
+
+        /* ============ WHAT WE DO SECTION ============ */
+        .what-we-do-section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .what-we-do-section .container {
+            max-width: 1000px;
+        }
+
+        .what-we-do-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .what-we-do-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .what-we-do-intro {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .what-we-do-image {
+            margin-bottom: 3rem;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .what-we-do-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .what-we-do-content {
+            margin-top: 3rem;
+        }
+
+        .what-we-do-subsection {
+            margin-bottom: 3rem;
+            padding: 25px;
+            border-left: 5px solid #667eea;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .what-we-do-subsection h3 {
+            color: #667eea;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .what-we-do-subsection ul {
+            list-style-position: inside;
+            padding-left: 0;
+        }
+
+        .what-we-do-subsection li {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            color: #555;
+            padding-left: 10px;
+        }
+
+        .what-we-do-subsection p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        /* ============ PROJECTS SECTION ============ */
+        .projects-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .projects-section .container {
+            max-width: 1000px;
+        }
+
+        .projects-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .projects-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .projects-image {
+            margin-bottom: 3rem;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .projects-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .projects-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-card h3 {
+            color: #667eea;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .project-card p {
+            color: #555;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        /* ============ ABOUT SECTION ============ */
+        .about-section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .about-section .container {
+            max-width: 1000px;
+        }
+
+        .about-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .about-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .about-text {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+        }
+
+        .about-text h3 {
+            color: #667eea;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .about-text p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .about-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .about-vision {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .about-vision h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .about-vision p {
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .about-mission {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 12px;
+            border-left: 5px solid #764ba2;
+        }
+
+        .about-mission h3 {
+            color: #764ba2;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .about-mission p {
+            color: #555;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-header h2,
+            .about-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============ HEADER / NAVBAR ============ -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container-fluid px-4">
+            <!-- Logo on the Left -->
+            <a class="navbar-brand" href="#home">
+                <img src="images/logo.png" alt="HiPipo Logo">
+                <span>HiPipo Foundation</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Search Bar in the Middle -->
+                <div class="search-bar ms-auto me-4">
+                    <div class="search-container">
+                        <input type="text" placeholder="Search..." id="searchInput">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                </div>
+  <!-- home Link -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                <!-- Navigation Links on the Right -->
+                <ul class="navbar-nav ms-auto">
+                    <!-- #IncludeEveryone Link with Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="includeDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-users"></i> #IncludeEveryone
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="includeDropdown">
+                            <li><a class="dropdown-item" href="digital-financial-inclusion-summit.html">Digital and Financial Inclusion Summit</a></li>
+                            <li><a class="dropdown-item" href="digitalawards.html">Digital Impact Awards Africa</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- News Link -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="news.html">
+                            <i class="fas fa-newspaper"></i> News
+                        </a>
+                    </li>
+
+                    <!-- All Events Link -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="#events">
+                            <i class="fas fa-calendar-alt"></i> All Events
+                        </a>
+                    </li>
+
+                    <!-- About Link with Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="aboutDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-info-circle"></i> About
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="aboutDropdown">
+                            <li><a class="dropdown-item" href="advocacy-policy.html">Advocacy Policy</a></li>
+                            <li><a class="dropdown-item" href="mhealth.html">MHealth </a></li>
+                            <li><a class="dropdown-item" href="education.html">Education </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ HERO SECTION ============ -->
+    <section class="hero-section" style="background-image: url('images/hero.png');" id="home">
+        <div class="hero-content">
+            <h1>Welcome to HiPipo Foundation</h1>
+            <p>Championing Digital and Financial Inclusion Across Africa</p>
+        </div>
+    </section>
+
+    <!-- ============ #INCLUDEEVERYONE SECTION ============ -->
+    <section class="include-section" id="include-everyone">
+        <div class="container">
+            <div class="include-header">
+                <div class="hashtag">#IncludeEveryone Program</div>
+                <h2>Building Digital Inclusion for All</h2>
+            </div>
+
+            <div class="include-content">
+                <p>Welcome to the HiPipo Foundation website – an established champion of digital and financial inclusion. We are known for championing digital innovation and Instant, Inclusive Payment Systems (IIPS) across Africa under the HiPipo Include Everyone Program. We facilitate the adoption of Digital Financial Services (DFS) by advising and mobilizing relevant financial inclusion stakeholders. For example, in August 2022, HiPipo delivered the Third Season of the #40Days40FinTechs event. Organized in face-to-face locations in Uganda, Kenya, and Tanzania, the event covered topics such as Mojaloop and offered guidance on Level One Project principles. On the global scale, HiPipo is a proactive advocate for digital innovation, FinTech, and Financial Inclusion.</p>
+
+                <p>In addition, we delivered the 3rd Women in FinTech Hackathon & Summit, the 2nd Women in FinTech Incubator, the 9th Digital Impact Awards Africa, and the Digital & Financial Inclusion Summit. We support projects that improve low-income users' access to DFS. We empower the underserved and unbanked, including special interest groups such as women, persons with disabilities, the youth, traders, local artisans, musicians, sportspersons, healthcare providers, and subsistence farmers.</p>
+
+                <p>The HiPipo Include Everyone Program enables stakeholders in the financial inclusion ecosystem to collaborate on closing the gaps in access to technology, skills, and the usage of DFS. For instance, we offer women the technical and business skills required to succeed in the DFS sector. Through this program, we identify, analyze, and promote trends and innovations in digital financial services that have a potential impact on financial inclusion in Africa. Our primary objective is to flag, advocate for, and shine a light on impactful and transformative directions in the financial inclusion arena.</p>
+
+                <p>Our activities boost social transformation, ultimately enhancing the control that women and girls have over their own lives. We advocate for women's inclusion in digital financial services as a way to boost their participation in agriculture, health, education, and leadership. As such, HiPipo empowers the next generation of women and girls. Our strategy aims to ensure that women have more access to and use of digital financial services, such as mobile money wallets, mobile bank accounts, and digital payment systems, to close the persistent gender gap in financial inclusion.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ WHAT WE DO SECTION ============ -->
+    <section class="what-we-do-section" id="what-we-do">
+        <div class="container">
+            <div class="what-we-do-header">
+                <h2>What We Do</h2>
+            </div>
+
+            <!-- Hero Image -->
+            <div class="what-we-do-image">
+                <img src="images/women.png" alt="What We Do">
+            </div>
+
+            <!-- Introduction -->
+            <div class="what-we-do-intro">
+                <p>We advocate for Digital Innovation and Financial Technology to work and to improve the lives of the poor. We advise ecosystem stakeholders about how to best develop DFS Systems that are Pro-Poor by carrying out impact and value assessment studies on various digital financial products and services in Africa.</p>
+            </div>
+
+            <!-- Core Activities -->
+            <div class="what-we-do-content">
+                <div class="what-we-do-subsection">
+                    <h3><i class="fas fa-cogs"></i> Our Core Activities</h3>
+                    <ul>
+                        <li>Promote making of DFS systems that are open and interoperable, offer real time clearing, use push payment model, ensure same day settlement, are KYC Tiered with shared interoperability and fraud management infrastructure/plan and systems that work with an understandable cost recovery based shared infrastructure for collaborative space.</li>
+                        <li>Help stakeholders in developing frameworks for scaling DFS in Africa, through training, organizing events such as the Digital and Financial Inclusion summits, women, refugees and youth workshops and Hackathon.</li>
+                        <li>Reach out the largest number of Digital Innovation companies and FinTechs in Africa, both global and indigenous and provide a leveled platform for them to showcase their innovations, to share knowledge, and we celebrate the most outstanding financial technology products through our annual Digital Impact Awards Africa project.</li>
+                    </ul>
+                </div>
+
+                <!-- Why Include Everyone Advocacy -->
+                <div class="what-we-do-subsection">
+                    <h3><i class="fas fa-question-circle"></i> Why Include Everyone Advocacy?</h3>
+                    <p>The Include Everyone Program is committed to providing support for all stakeholders in the financial technology ecosystem. Our advocacy aims are multifaceted and aimed at driving financial inclusion in Africa.</p>
+                    
+                    <p><strong>Firstly,</strong> we aim to ensure that all members of society, especially the poorest, have access to the most affordable financial services. We believe that financial services are critical for individuals to escape poverty and build a better future for themselves and their families. Therefore, we advocate for policies and regulations that enable FinTech innovation and drive usage while safeguarding consumer rights.</p>
+                    
+                    <p><strong>Secondly,</strong> we conduct research to gather the views and wishes of DFS stakeholders and consumers and ensure that they are genuinely considered when policy decisions are being made. We believe that it is essential to understand the needs and wants of consumers in order to create effective policies and products that truly serve their needs.</p>
+                    
+                    <p>We identify, analyze, and prioritize trends and innovations that have the capacity to transform the financial inclusion arena. We believe that staying ahead of emerging trends is critical to developing effective solutions that can drive financial inclusion.</p>
+                    
+                    <p>We advocate for the stability of the DFS ecosystem growth. We believe that it is important to create an environment that supports the growth of digital financial services, as this will provide sustainable financial solutions for the poorest members of society.</p>
+                    
+                    <p>We also promote the use of financial technology to serve a variety of sectors, including agricultural development, accessibility of affordable education, health services, safe water, and energy. Additionally, we seek to promote gender equality by empowering women with financial education, reliable and secure digital financial tools.</p>
+                    
+                    <p>Ultimately, our goal is to see digital innovation and digital financial services stakeholders develop and provide interoperable DFS payment systems that are accessible, reliable, secure, and valuable, with a clear value proposition for the poor to use DFS rather than cash or other traditional services. We believe that affordable financial services will provide users with more value in excess of the cost of service, while also being profitable for investors in digital financial services, earning sustainable margins.</p>
+                </div>
+
+                <!-- How We Do It -->
+                <div class="what-we-do-subsection">
+                    <h3><i class="fas fa-tasks"></i> How We Do It</h3>
+                    <p>Our organization curates a range of events including the highly-regarded 40 Days 40 FinTechs, digital financial literacy workshops, Hackathons, awards, and summits. Additionally, we conduct impact-oriented studies with a humanitarian focus, and support the development of proof-of-concept products for digital financial inclusion.</p>
+                </div>
+
+                <!-- With Whom We Do It -->
+                <div class="what-we-do-subsection">
+                    <h3><i class="fas fa-handshake"></i> With Whom We Do It</h3>
+                    <p>We collaborate with global development agencies, foundations, financial institutions, regulators, governments, and various stakeholders who seek to enhance financial inclusion in Africa. Our partnerships encompass a wide range of entities, including telecom regulators, central banks, operators, banks, Women Leaders and innovators, FinTechs, developers, and consumers.</p>
+                </div>
+
+                <!-- When We Do It -->
+                <div class="what-we-do-subsection">
+                    <h3><i class="fas fa-calendar"></i> When We Do It</h3>
+                    <p>We are committed to promoting financial inclusion in Africa every day of the year. At the end of January, we publish our annual program to share our progress and plans with our partners and stakeholders.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PROJECTS SECTION ============ -->
+    <section class="projects-section" id="projects">
+        <div class="container">
+            <div class="projects-header">
+                <h2>Our Projects</h2>
+            </div>
+
+            <!-- Projects Image -->
+            <div class="projects-image">
+                <img src="images/project.png" alt="Our Projects">
+            </div>
+
+            <!-- Projects List -->
+            <div class="projects-list">
+                <div class="project-card">
+                    <h3><i class="fas fa-chart-line"></i> Financial Inclusion Impact Research</h3>
+                    <p>Each year we pick a research topic for which we measure financial inclusion impact. Our Digital Impact Awards Africa research for Time Saving Capacity of Mobile Money was referenced in the GSMA 2017 State of the Industry Report on Mobile Money.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3><i class="fas fa-users-tie"></i> Digital and Financial Inclusion Summit</h3>
+                    <p>The yearly summit is planned to be a strategic gathering of for profit and not for profit leaders of financial inclusion, public and private sector organizations, banking and telecom operators from across Africa.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3><i class="fas fa-trophy"></i> Digital Impact Awards Africa</h3>
+                    <p>Our annual research-based awards project celebrates and promotes excellence in product, services and innovation for Financial Inclusion. Previous M-Pesa Co-Initiators and promoters Mr. Michael Joseph, Ms Susie Lonie, Dr. Nick Hughes have given remarks at our awards events that are also attended by big brands in financial inclusion space.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3><i class="fas fa-store"></i> Digital and Financial Inclusion Expo</h3>
+                    <p>The expo aims to bring together organizations yearly to show case new developments, products, services and innovations that are aimed at promoting financial inclusion.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3><i class="fas fa-woman"></i> Women In FinTech Initiative</h3>
+                    <p>Hackathon for FinTechs and developers with innovative ideas to create new, compelling financial applications and products using OPEN API, GSMA API and/or Mojaloop Technology.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3><i class="fas fa-handshake"></i> Public Challenge/Contests</h3>
+                    <p>The Include Everyone program public contests/challenges will reach out to key segments of community such as youth, women, farmers to participant in Financial Inclusion Challenges/Contests which will enable us get the voices, minds and views of these people about what needs to be done to better financial inclusion for them.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ABOUT HIPIPO FOUNDATION SECTION ============ -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-header">
+                <h2>About HiPipo Foundation</h2>
+            </div>
+
+            <!-- About Content -->
+            <div class="about-content">
+                <div class="about-text">
+                    <h3><i class="fas fa-info-circle"></i> Who We Are</h3>
+                    <p>HiPipo is a leading digital age organization that specializes in digital innovation, financial inclusion, inclusive finance, FinTech, events, awards, healthcare, education, and music. Our Include Everyone program promotes the adoption of secure digital financial services as a vital tool for financial inclusion. We are committed to providing charitable and public goods in service to digital and financial inclusion.</p>
+                    <p>Our efforts are globally recognized for advocating for digital innovation, #FinTech Innovation, and #FinancialInclusion. Our focus is on improving low-income users' access to digital financial services such as mobile money wallets, mobile bank accounts, and digital payment systems.</p>
+                </div>
+
+                <div class="about-text">
+                    <h3><i class="fas fa-heart"></i> Our Commitment</h3>
+                    <p>We strive to empower the underserved and unbanked, including women, persons with disabilities, youth, informal traders, local artisans, musicians, healthcare providers, sportspersons, and subsistence farmers.</p>
+                    <p>At HiPipo, we are a constantly evolving organization that responds to the needs of our community. We are committed to advocating for the needs of the poor, disadvantaged, powerless, afflicted, oppressed, marginalized citizens, especially women, girls, and children.</p>
+                </div>
+            </div>
+
+            <!-- Women & Girls Focus -->
+            <div class="about-text" style="margin-bottom: 2rem;">
+                <h3><i class="fas fa-women"></i> Women & Girls Empowerment</h3>
+                <p>We believe that women and girls are agents of change for their individual and collective empowerment. Thus, we put them at the center of our discussions, participation, and implementation of the solutions we come up with. Our activities boost social transformation, enhancing women and girls' control over their lives.</p>
+                <p>We advocate for women's inclusion in digital financial services to boost their participation in agriculture, health, education, and leadership, thus empowering the next generation of women and girls. Our strategy is focused on ensuring women have more access to and use of digital financial services to close the persistent gender gap in financial inclusion.</p>
+                <p>As such, our Include Everyone program's theme is "Maximizing the Digital Dividend." All our projects are structured to meet this theme's targets.</p>
+            </div>
+
+            <!-- Innovation & Strategy -->
+            <div class="about-text" style="margin-bottom: 3rem;">
+                <h3><i class="fas fa-lightbulb"></i> Innovation & Strategy</h3>
+                <p>At HiPipo, we identify, analyze, and prioritize trends and innovations in digital financial services that have potential impacts on digital and financial inclusion in Africa. We aim to influence and shape DFS, financial technology and policy decisions within regulators, policymakers, government, political, economic, and social systems and institutions.</p>
+                <p>Our Include Everyone program helps scale digital financial services in Africa through advising financial inclusion stakeholders such as regulators, operators, banks, and FinTechs, researching and publishing DFS reports, organizing awareness events for stakeholders, and creating awareness content.</p>
+            </div>
+
+            <!-- Vision & Mission -->
+            <div class="about-vision">
+                <h3><i class="fas fa-eye"></i> OUR VISION</h3>
+                <p>Our vision is to spearhead the emergence of the African continent into fully maximising its digital dividend and potential, with the entire populace equitably participating in the use, leverage, dissemination, innovation, adoption and adaptation of secure digital financial services to improve their lives and livelihoods.</p>
+            </div>
+
+            <div class="about-mission">
+                <h3><i class="fas fa-bullseye"></i> OUR MISSION</h3>
+                <p>Our mission is to identify, nurture and/or assist digital innovation stakeholders as they seek to build interoperable systems and solutions that will positively transform societies, trigger the empowerment of all persons and communities, and assist in the attainment of sustainable development goals.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+        <p>&copy; 2026 HiPipo Foundation. All rights reserved. | Championing Digital & Financial Inclusion</p>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const searchIcon = document.querySelector('.search-icon');
+
+        searchIcon.addEventListener('click', function() {
+            if (searchInput.value.trim()) {
+                alert('Searching for: ' + searchInput.value);
+                // You can add actual search functionality here
+            } else {
+                searchInput.focus();
+            }
+        });
+
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && this.value.trim()) {
+                alert('Searching for: ' + this.value);
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar-custom');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.2)';
+            } else {
+                navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News - HiPipo Foundation</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* ============ HEADER STYLES ============ */
+        .navbar-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .navbar-custom .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+
+        .navbar-custom .navbar-brand img {
+            height: 50px;
+            width: auto;
+            border-radius: 5px;
+        }
+
+        /* Search Bar Styling */
+        .search-bar {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .search-bar input {
+            border: none;
+            border-radius: 25px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            background: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #667eea;
+            cursor: pointer;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        /* Navigation Links Styling */
+        .navbar-custom .nav-link {
+            color: white !important;
+            margin-left: 1rem;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-custom .nav-link:hover {
+            color: #ffd700 !important;
+        }
+
+        .navbar-custom .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ffd700;
+            transition: width 0.3s ease;
+        }
+
+        .navbar-custom .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Dropdown Styling */
+        .navbar-custom .dropdown-menu {
+            background: #f8f9fa;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+
+        .navbar-custom .dropdown-item {
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-custom .dropdown-item:hover {
+            background: #667eea;
+            color: white;
+            border-radius: 5px;
+        }
+
+        /* ============ HERO SECTION ============ */
+        .hero-section {
+            position: relative;
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ============ NEWS CONTENT SECTION ============ */
+        .news-section {
+            padding: 60px 20px;
+            background: white;
+        }
+
+        .news-section .container {
+            max-width: 1200px;
+        }
+
+        .news-header {
+            margin-bottom: 2rem;
+        }
+
+        .news-header h2 {
+            color: #667eea;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .news-date {
+            color: #888;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .news-content-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .news-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .news-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .find-us-box {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            margin-top: 1rem;
+        }
+
+        .find-us-box h3 {
+            color: #667eea;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .find-us-content h4 {
+            color: #667eea;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .find-us-content p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .find-us-content a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .find-us-content a:hover {
+            text-decoration: underline;
+        }
+
+        .search-bar-inline {
+            margin-top: 2rem;
+        }
+
+        /* ============ ARTICLE SECTION ============ */
+        .article-section {
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .article-section .container {
+            max-width: 900px;
+        }
+
+        .article-content {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .author-info {
+            color: #888;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .article-content p {
+            color: #555;
+            font-size: 1.05rem;
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .article-content p:first-letter {
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .train-image-section {
+            padding: 60px 20px;
+            background: white;
+        }
+
+        .train-image-wrapper {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            margin-bottom: 3rem;
+        }
+
+        .train-image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .train-content {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .train-content p {
+            color: #555;
+            line-height: 1.8;
+            text-align: justify;
+            margin-bottom: 1rem;
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        /* ============ ANIMATIONS ============ */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .navbar-custom {
+            animation: fadeInDown 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .article-content,
+        .train-content {
+            animation: fadeInUp 0.8s ease;
+        }
+
+        /* ============ RESPONSIVE DESIGN ============ */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .news-content-wrapper {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .article-content,
+            .train-content {
+                padding: 25px;
+            }
+
+            .search-bar {
+                max-width: 100%;
+                margin-top: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============ HEADER / NAVBAR ============ -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container-fluid px-4">
+            <!-- Logo on the Left -->
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.png" alt="HiPipo Logo">
+                <span>HiPipo Foundation</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Search Bar in the Middle -->
+                <div class="search-bar ms-auto me-4">
+                    <div class="search-container">
+                        <input type="text" placeholder="Search..." id="searchInput">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                </div>
+                <!-- Navigation Links on the Right -->
+                <ul class="navbar-nav ms-auto">
+                    <!-- Home Link -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <!-- #IncludeEveryone Link with Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="includeDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-users"></i> #IncludeEveryone
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="includeDropdown">
+                            <li><a class="dropdown-item" href="digital-financial-inclusion-summit.html">Digital and Financial Inclusion Summit</a></li>
+                            <li><a class="dropdown-item" href="digitalawards.html">Digital Impact Awards Africa</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- News Link -->
+                    <li class="nav-item">
+                        <a class="nav-link active" href="news.html">
+                            <i class="fas fa-newspaper"></i> News
+                        </a>
+                    </li>
+
+                    <!-- All Events Link -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="#events">
+                            <i class="fas fa-calendar-alt"></i> All Events
+                        </a>
+                    </li>
+
+                    <!-- About Link with Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="aboutDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-info-circle"></i> About
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="aboutDropdown">
+                            <li><a class="dropdown-item" href="advocacy-policy.html">Advocacy Policy</a></li>
+                            <li><a class="dropdown-item" href="mhealth.html">MHealth</a></li>
+                            <li><a class="dropdown-item" href="education.html">Education</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ HERO SECTION ============ -->
+    <section class="hero-section" style="background-image: url('images/hero.png');" id="home">
+        <div class="hero-content">
+            <h1>Updates</h1>
+            <p>Posted on September 30, 2025</p>
+        </div>
+    </section>
+
+    <!-- ============ NEWS CONTENT SECTION ============ -->
+    <section class="news-section" id="news-content">
+        <div class="container">
+            <div class="news-header">
+                <h2>With 75% Included and Millions Still Waiting, Here's How We Are Powering Africa's Inclusive Financial Future</h2>
+            </div>
+
+            <div class="news-content-wrapper">
+                <!-- Left Side - News Image -->
+                <div class="news-image">
+                    <img src="images/news.png" alt="News - HiPipo Foundation">
+                </div>
+
+                <!-- Right Side - Find Us Box -->
+                <div class="find-us-box">
+                    <h3><i class="fas fa-map-marker-alt"></i> Find Us</h3>
+                    <div class="find-us-content">
+                        <h4>HiPipo (U) Limited,</h4>
+                        <p>P.O Box 22857,<br>Kampala, Uganda</p>
+                        <p>Email: <a href="mailto:socialweb@hipipo.com">socialweb@hipipo.com</a></p>
+                        <h4>Websites</h4>
+                        <p><a href="http://includeveryone.org/">http://includeveryone.org/</a></p>
+                        <p><a href="http://www.digital-impact-awards.com/">http://www.digital-impact-awards.com/</a></p>
+                        <p><a href="http://digital.hipipo.com/">http://digital.hipipo.com/</a></p>
+                    </div>
+
+                    <!-- Search Bar Below Find Us -->
+                    <div class="search-bar-inline">
+                        <div class="search-container">
+                            <input type="text" placeholder="Search..." id="searchInput2">
+                            <i class="fas fa-search search-icon"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ARTICLE SECTION ============ -->
+    <section class="article-section" id="article">
+        <div class="container">
+            <div class="article-content">
+                <p class="author-info">By Innocent Kawooya, NIM</p>
+
+                <p>In December 2019, I sat on a panel at FinTech Connect in London, hosted by the Gates Foundation and moderated by Kosta Peric. I thank Miller Abel for inviting me. That day, I made a statement that still holds today: "Even if the works of the Level One Project and initiatives like Mojaloop were to fail, their championship in independently leading the conversations of interoperability would remain the king of accelerating financial inclusion. Interoperability is the main rail."</p>
+
+                <p>When I look back in time, it was not a prediction, but a call to action.</p>
+
+                <p>Six years later, the evidence is undeniable. The Level One Project and its guiding principles have not failed. They supported the building of safe, secure, reliable, efficient, and interoperable Inclusive Financial Systems. They have transformed entire economies and continue to reshape the future of financial inclusion across Africa.</p>
+
+                <p>Since the launch of its financial inclusion strategy in 2005, the Gates Foundation has invested more than $2 billion, working with partners across the globe to ensure that financial tools reach the people who need them most. The achievements are historic. Today, 75 percent of adults in low- and middle-income countries now own a formal financial account. The gender gap in account ownership has narrowed to just five per cent, a milestone once thought unattainable. Twenty African countries already have an Inclusive Instant Payment System in place, while another ten are developing or upgrading theirs. These are not just statistics; they are a signal of dignity, opportunity, and access for millions. Without the Gates Foundation's leadership, particularly its Inclusive Financial Systems division, the pace of global financial inclusion would have been far slower and less coordinated.</p>
+
+                <p>But progress has not erased inequality. The 2025 McKinsey report "Closing the Loop: The Quest for Gender Parity in African Tech" paints a mixed picture. Africa produces the highest global share of women STEM graduates, at 47 percent, and women account for 26 percent of entrepreneurs, more than any other region. Yet less than 20 percent of top tech leadership roles are held by women, and in 2024, women-led start-ups attracted only one percent of Africa's tech funding. The 2021 WEE-FI Barriers Analysis helps explain why. Women face obstacles at every turn. Rigid KYC requirements, lack of foundational IDs, or limited phone ownership often shut them out before they even start. High costs of mobile internet and non-transparent fee structures make access expensive. Long distances to financial service points keep many excluded. Low literacy makes it hard for many women to even start the journey. Weak consumer protection leaves them exposed and afraid to trust the system. In many homes, men are still seen as the ones to handle money, while women carry most of the unpaid work that keeps families running.</p>
+
+                <p>What this means is real. It means cross-border traders remain stuck in informal circles where they cannot grow. For many young women in the village, digital payments are not exciting, they are frightening. Losing even a small amount of money can shake a household, and with no one close to explain or step in when things go wrong, it feels safer to stay away. Women with ideas for businesses face another wall. They may have the drive and the vision, but raising money is close to impossible, not because the ideas lack value, but because the system was never built with them in mind.</p>
+
+                <p>These are not small issues. They keep millions of women from taking part in Africa's economic growth. Traders are embroiled in cash transactions that hold them back. Rural women continue to watch opportunities pass them by. Innovators are left pushing uphill, fighting to be seen and supported. Why it matters is simple: without women, inclusion is incomplete, and without inclusion, Africa cannot achieve its promise of shared prosperity.</p>
+
+                <p>The good news is that solutions exist. Well-designed digital financial services have been shown to shift norms, create access, and empower women as leaders, innovators, and decision-makers. This is where the HiPipo Include Everyone Program has stepped in, working alongside the Gates Foundation's agenda to turn policy into practice. Its focus is clear and measurable. A shift from informal to formal trading among cross-border traders. Increased use of DFS among female cross-border traders. Reduction in the gender gap in DFS use. Enhanced representation of women in leadership and policy influence.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ TRAIN THE TRAINER IMAGE SECTION ============ -->
+    <section class="train-image-section" id="train-image">
+        <div class="container">
+            <div class="train-image-wrapper">
+                <img src="images/market.webp" alt="Train the Trainer - HiPipo Foundation">
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ TRAIN THE TRAINER CONTENT SECTION ============ -->
+    <section class="article-section" id="train-content">
+        <div class="container">
+            <div class="train-content">
+                <p>Using the Train-the-Trainer model, HiPipo is equipping cross-border women traders with digital and financial literacy tools to empower others within their ecosystems.</p>
+
+                <p>HiPipo's Train-the-Trainer model magnifies these outcomes. Women leaders, regulators, and community champions gain financial and digital skills, and then pass this knowledge to hundreds more in their circles. The ripple effect is fast and sustainable. When women train other women, barriers collapse faster, and progress becomes embedded in communities.</p>
+
+                <p>At the heart of all this is interoperability. The Level One Project Guide remains the blueprint for building systems that serve everyone, especially low-income users. Its principles of real-time, push-only, irrevocable payments, open-loop systems for banks and non-banks alike, tiered KYC, pro-poor governance, and not-for-loss utility models are now standards in the push for inclusive digital economies. As Miller Abel, Deputy Director and Principal Technologist at the Gates Foundation, put it: "A scalable, accessible, low-cost infrastructure is achievable – we have seen success in other domains. We can achieve it with real-time retail payments as well." And as Kosta Peric reminds us: "Payments are the connective tissue of any financial system. The Level One Project Guide shows how to build and scale a real-time digital payment platform to serve low-income consumers and merchants and bring them into the formal financial economy."</p>
+
+                <p>These words capture what is already happening. From Tanzania's TIPS to the COMESA Digital Retail Payments Platform, interoperability has moved from ambition to reality. It is the infrastructure on which Africa's digital economy is being built.</p>
+
+                <p>HiPipo continues to play its role in this journey. Not only as a proponent and advocate, but as a champion of inclusive design. Through initiatives like 40 Days 40 FinTechs, the Women in FinTech Hackathon, and the Digital Impact Awards Africa, HiPipo has united FinTechs, MNOs, regulators, banks, innovators and users around the cause of interoperability. These programmes have become Africa's meeting ground for serious discussions about inclusion. HiPipo has walked the talk by ensuring that women, people with disabilities, cross-border traders, informal entrepreneurs, regulators, and policymakers are all part of the design. That is what "inclusive by design" truly means; no one left out, from the smallest trader to the biggest institution.</p>
+
+                <p>The danger now is complacency. Too many still see interoperability as an option rather than a necessity. That must change. When interoperability becomes mandatory, the benefits multiply. Every woman empowered with DFS strengthens her family and her community. Every cross-border trader using digital payments strengthens regional economies. Every regulator embedding inclusivity safeguards the financial future of their nation. This is why HiPipo's advocacy is more important now than ever. By combining grassroots models like Train-the-Trainer with the Level One Project's principles, Africa has a formula for inclusion that is both sustainable and scalable.</p>
+
+                <p>Africa is standing at a defining moment. The progress is real, but the gaps remain. The gender funding gap, low literacy, and stubborn social norms remind us that the job is not yet done. Yet the tools are in our hands. With the Gates Foundation's Inclusive Financial Systems division, the Level One Project's blueprint, HiPipo's Include Everyone Program and several other stakeholders, we can reach the last mile. It is villages without electricity, women who trade across borders, and young people looking for a first chance that remind us why this work matters. Inclusion is not about numbers alone; it is about giving people the tools to live, trade, and dream on equal ground.</p>
+
+                <p>Africa has come far, but millions are still waiting. The job now is to move faster, to make digital systems work for the last person in the queue, not just those already inside the circle. That is why interoperability cannot remain optional; it must be the rule that ties us all together.</p>
+
+                <p>When the story of Africa's financial journey is told, it should be clear that progress was not an accident. It was built by those who insisted that everyone counts, and that no woman, no trader, no community should be left behind.</p>
+
+                <p><strong>The author is the CEO of HiPipo.</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+        <p>&copy; 2026 HiPipo Foundation. All rights reserved. | Championing Digital & Financial Inclusion</p>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const searchInput2 = document.getElementById('searchInput2');
+        const searchIcons = document.querySelectorAll('.search-icon');
+
+        function setupSearch(searchInput) {
+            if (searchInput) {
+                const searchIcon = searchInput.parentElement.querySelector('.search-icon');
+                searchIcon.addEventListener('click', function() {
+                    if (searchInput.value.trim()) {
+                        alert('Searching for: ' + searchInput.value);
+                    } else {
+                        searchInput.focus();
+                    }
+                });
+
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter' && this.value.trim()) {
+                        alert('Searching for: ' + this.value);
+                    }
+                });
+            }
+        }
+
+        setupSearch(searchInput);
+        setupSearch(searchInput2);
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar-custom');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.2)';
+            } else {
+                navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+    </script>
+</body>
+</html>

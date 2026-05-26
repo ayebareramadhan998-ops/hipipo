@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital and Financial Inclusion Summit - HiPipo Foundation</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* ============ HEADER STYLES ============ */
+        .navbar-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .navbar-custom .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+
+        .navbar-custom .navbar-brand img {
+            height: 50px;
+            width: auto;
+            border-radius: 5px;
+        }
+
+        /* Search Bar Styling */
+        .search-bar {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .search-bar input {
+            border: none;
+            border-radius: 25px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            background: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #667eea;
+            cursor: pointer;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        /* Navigation Links Styling */
+        .navbar-custom .nav-link {
+            color: white !important;
+            margin-left: 1rem;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-custom .nav-link:hover {
+            color: #ffd700 !important;
+        }
+
+        .navbar-custom .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ffd700;
+            transition: width 0.3s ease;
+        }
+
+        .navbar-custom .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Dropdown Styling */
+        .navbar-custom .dropdown-menu {
+            background: #f8f9fa;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+
+        .navbar-custom .dropdown-item {
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-custom .dropdown-item:hover {
+            background: #667eea;
+            color: white;
+            border-radius: 5px;
+        }
+
+        /* ============ HERO SECTION ============ */
+        .summit-hero-section {
+            padding: 60px 20px;
+            background: white;
+        }
+
+        .summit-hero-section .container {
+            max-width: 900px;
+        }
+
+        .hero-image-wrapper {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero-image-wrapper img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            margin-bottom: 2rem;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        /* ============ CONTENT SECTIONS ============ */
+        .content-section {
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .content-section:nth-child(even) {
+            background: white;
+        }
+
+        .content-section .container {
+            max-width: 900px;
+        }
+
+        .content-wrapper {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-section:nth-child(even) .content-wrapper {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+        }
+
+        .content-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .content-text p {
+            color: #555;
+            font-size: 1.05rem;
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .content-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        /* ============ ANIMATIONS ============ */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .navbar-custom {
+            animation: fadeInDown 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .content-wrapper {
+            animation: fadeInUp 0.8s ease;
+        }
+
+        /* ============ RESPONSIVE DESIGN ============ */
+        @media (max-width: 768px) {
+            .hero-title,
+            .content-title {
+                font-size: 1.8rem;
+            }
+
+            .content-wrapper {
+                padding: 25px;
+            }
+
+            .search-bar {
+                max-width: 100%;
+                margin-top: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============ HEADER / NAVBAR ============ -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container-fluid px-4">
+            <!-- Logo on the Left -->
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.png" alt="HiPipo Logo">
+                <span>HiPipo Foundation</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Search Bar in the Middle -->
+                <div class="search-bar ms-auto me-4">
+                    <div class="search-container">
+                        <input type="text" placeholder="Search..." id="searchInput">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                </div>
+
+                <!-- Navigation Links on the Right -->
+                <ul class="navbar-nav ms-auto">
+                    <!-- Home Link -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <!-- #IncludeEveryone Link with Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="includeDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-users"></i> #IncludeEveryone
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="includeDropdown">
+                            <li><a class="dropdown-item" href="digital-financial-inclusion-summit.html">Digital and Financial Inclusion Summit</a></li>
+                            <li><a class="dropdown-item" href="digitalawards.html">Digital Impact Awards Africa</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- News Link -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="news.html">
+                            <i class="fas fa-newspaper"></i> News
+                        </a>
+                    </li>
+
+                    <!-- All Events Link -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="#events">
+                            <i class="fas fa-calendar-alt"></i> All Events
+                        </a>
+                    </li>
+
+                    <!-- About Link with Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="aboutDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-info-circle"></i> About
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="aboutDropdown">
+                            <li><a class="dropdown-item" href="advocacy-policy.html">Advocacy Policy</a></li>
+                            <li><a class="dropdown-item" href="mhealth.html">MHealth and Education</a></li>
+                            <li><a class="dropdown-item" href="education.html">Education</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ SUMMIT HERO SECTION ============ -->
+    <section class="summit-hero-section" id="summit-intro">
+        <div class="container">
+            <div class="hero-image-wrapper">
+                <img src="images/financialinclusion.jpg" alt="Digital and Financial Inclusion Summit">
+            </div>
+            <h1 class="hero-title">Digital and Financial Inclusion Summit</h1>
+            <div class="content-text">
+                <p>The Digital and Financial Inclusion Summit, also known as the #IncludeEveryone Summit, is a flagship event for the HiPipo Include Everyone program that has been generously supported by the Bill and Melinda Gates Foundation for a number of years now. This globally-renowned summit brings together a diverse group of stakeholders, including operators, banks, FinTechs, regulators, supervisors, women leaders in finance, and government officials from around the world.</p>
+
+                <p>The annual summit is a strategic gathering of esteemed leaders in both the for-profit and not-for-profit sectors of digital inclusion, financial inclusion and cybersecurity.</p>
+
+                <p>The Summit provides a unique platform for stakeholders to collaborate, exchange ideas, and identify industry partnerships that can drive successful collaborations within their own organizations. As a result, the event has gained a reputation as a critical gathering for digital inclusion and digital financial services (DFS) actors, particularly those focused on advancing financial inclusion in emerging markets like Uganda and Africa.</p>
+
+                <p>At the Summit, participants engage in lively discussions, share best practices, and gain insight into the future of DFS in the region. The program features expert-led panel sessions that cover a range of topics related to interoperability, digital transformation, financial inclusion, inclusive finance, digital innovation, FinTech, cybersecurity, and digital financial services. These sessions provide valuable real-world examples, practical guidance, and an opportunity for participants to engage in meaningful dialogue with their peers.</p>
+
+                <p>One of the key areas of focus at the Summit is the development of interoperable real-time retail digital payment platforms that can serve low-income consumers and merchants, bringing them into the formal financial economy. This is a critical priority for the Gates Foundation's Level One Project Initiative, which aims to accelerate financial inclusion by developing frameworks and solutions for the 1.9 billion people worldwide who are still unbanked or underserved.</p>
+
+                <p>Supporting the Digital and Financial Inclusion Summit will help to advance the cause of financial inclusion, drive digital innovation, and DFS, and empower underserved populations around the world, especially women. By engaging with this important event, you will have the opportunity to connect with like-minded stakeholders, exchange ideas, and explore new partnerships that can make a real difference in the lives of millions of people.</p>
+
+                <p>Now in its 10th edition, the Digital and Financial Inclusion Summit remains as one of the most significant platforms for digital innovation and financial inclusion stakeholders to participate in discussions on driving digital financial inclusion and empowering underserved communities through collaborative efforts.</p>
+
+                <p>The Digital and Financial Inclusion Summit, also known as the #IncludeEveryone Summit, is a flagship event for the HiPipo Include Everyone program that has been generously supported by the Bill and Melinda Gates Foundation for a number of years now. This globally-renowned summit brings together a diverse group of stakeholders, including operators, banks, FinTechs, regulators, supervisors, women leaders in finance, and government officials from around the world.</p>
+
+                <p>The annual summit is a strategic gathering of esteemed leaders in both the for-profit and not-for-profit sectors of digital inclusion, financial inclusion and cybersecurity.</p>
+
+                <p>The Summit provides a unique platform for stakeholders to collaborate, exchange ideas, and identify industry partnerships that can drive successful collaborations within their own organizations. As a result, the event has gained a reputation as a critical gathering for digital inclusion and digital financial services (DFS) actors, particularly those focused on advancing financial inclusion in emerging markets like Uganda and Africa.</p>
+
+                <p>At the Summit, participants engage in lively discussions, share best practices, and gain insight into the future of DFS in the region. The program features expert-led panel sessions that cover a range of topics related to interoperability, digital transformation, financial inclusion, inclusive finance, digital innovation, FinTech, cybersecurity, and digital financial services. These sessions provide valuable real-world examples, practical guidance, and an opportunity for participants to engage in meaningful dialogue with their peers.</p>
+
+                <p>One of the key areas of focus at the Summit is the development of interoperable real-time retail digital payment platforms that can serve low-income consumers and merchants, bringing them into the formal financial economy. This is a critical priority for the Gates Foundation's Level One Project Initiative, which aims to accelerate financial inclusion by developing frameworks and solutions for the 1.9 billion people worldwide who are still unbanked or underserved.</p>
+
+                <p>Supporting the Digital and Financial Inclusion Summit will help to advance the cause of financial inclusion, drive digital innovation, and DFS, and empower underserved populations around the world, especially women. By engaging with this important event, you will have the opportunity to connect with like-minded stakeholders, exchange ideas, and explore new partnerships that can make a real difference in the lives of millions of people.</p>
+
+                <p>Now in its 10th edition, the Digital and Financial Inclusion Summit remains as one of the most significant platforms for digital innovation and financial inclusion stakeholders to participate in discussions on driving digital financial inclusion and empowering underserved communities through collaborative efforts.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+        <p>&copy; 2026 HiPipo Foundation. All rights reserved. | Championing Digital & Financial Inclusion</p>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const searchIcon = document.querySelector('.search-icon');
+
+        searchIcon.addEventListener('click', function() {
+            if (searchInput.value.trim()) {
+                alert('Searching for: ' + searchInput.value);
+            } else {
+                searchInput.focus();
+            }
+        });
+
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && this.value.trim()) {
+                alert('Searching for: ' + this.value);
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar-custom');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.2)';
+            } else {
+                navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
